@@ -1,5 +1,5 @@
 {
- "note": "Photos from Wikimedia Commons under the licences given; credit the artist and licence wherever shown.",
+ "note": "Photos from Wikimedia Commons under the licences given; credit the artist and licence wherever shown. A key is a car id or the start of one (up to a \"-\"); when several match, the later one in this file wins, so the Tesla keys at the end, which pick the body shape by year, must keep their order.",
  "images": {
   "byd-atto3": {
    "file": "BYD_Atto_3_1X7A6491.jpg",
@@ -272,6 +272,302 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "Andra Febrian"
+  },
+  "xpeng-l05": {
+   "file": "2026_Xpeng_L05_Long_Range_Plus.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2026_Xpeng_L05_Long_Range_Plus.jpg/960px-2026_Xpeng_L05_Long_Range_Plus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Xpeng_L05_Long_Range_Plus.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "xpeng-g9l": {
+   "file": "XPeng_G9L_003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/XPeng_G9L_003.jpg/960px-XPeng_G9L_003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:XPeng_G9L_003.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "hongqi-ehs4": {
+   "file": "2026_Hongqi_EHS4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/2026_Hongqi_EHS4.jpg/960px-2026_Hongqi_EHS4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Hongqi_EHS4.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "hongqi-e-hs9": {
+   "file": "Hongqi_E-HS9_IMG_0753_(cropped).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg/960px-Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hongqi_E-HS9_IMG_0753_(cropped).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "omoda-4": {
+   "file": "2026_Omoda_4_EV_Long_Range_Urban+.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2026_Omoda_4_EV_Long_Range_Urban%2B.jpg/960px-2026_Omoda_4_EV_Long_Range_Urban%2B.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Omoda_4_EV_Long_Range_Urban%2B.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "jaecoo-5": {
+   "file": "2026_Jaecoo_J5_EV_Max+.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/2026_Jaecoo_J5_EV_Max%2B.jpg/960px-2026_Jaecoo_J5_EV_Max%2B.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Jaecoo_J5_EV_Max%2B.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "wuling-mini": {
+   "file": "2026_Wuling_Mini_EV_Lite.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2026_Wuling_Mini_EV_Lite.jpg/960px-2026_Wuling_Mini_EV_Lite.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Wuling_Mini_EV_Lite.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "wuling-eksion": {
+   "file": "2026_Wuling_Eksion_EV_Premium.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/2026_Wuling_Eksion_EV_Premium.jpg/960px-2026_Wuling_Eksion_EV_Premium.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Wuling_Eksion_EV_Premium.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "aion-i60": {
+   "file": "Aion_i60_003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Aion_i60_003.jpg/960px-Aion_i60_003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aion_i60_003.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "gwm-ora-5": {
+   "file": "Ora_5_004.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Ora_5_004.jpg/960px-Ora_5_004.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ora_5_004.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "leapmotor-b03x": {
+   "file": "Leapmotor_B03X_Leonberg_2026_IMG_8625.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Leapmotor_B03X_Leonberg_2026_IMG_8625.jpg/960px-Leapmotor_B03X_Leonberg_2026_IMG_8625.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_B03X_Leonberg_2026_IMG_8625.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "mercedes-glc": {
+   "file": "Mercedes-Benz_GLC_with_EQ_Technology_IAA_2025_DSC_2106.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mercedes-Benz_GLC_with_EQ_Technology_IAA_2025_DSC_2106.jpg/960px-Mercedes-Benz_GLC_with_EQ_Technology_IAA_2025_DSC_2106.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLC_with_EQ_Technology_IAA_2025_DSC_2106.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mazda-cx-6e": {
+   "file": "Mazda_CX-6e_Auto_Zuerich_2026_IMG_8767.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mazda_CX-6e_Auto_Zuerich_2026_IMG_8767.jpg/960px-Mazda_CX-6e_Auto_Zuerich_2026_IMG_8767.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mazda_CX-6e_Auto_Zuerich_2026_IMG_8767.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "li-mega": {
+   "file": "Li_Auto_Mega_IMG001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Li_Auto_Mega_IMG001.jpg/960px-Li_Auto_Mega_IMG001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Li_Auto_Mega_IMG001.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Zotyefan"
+  },
+  "voyah-dream": {
+   "file": "2026_Voyah_Dream_Ultra_Comfort.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/2026_Voyah_Dream_Ultra_Comfort.jpg/960px-2026_Voyah_Dream_Ultra_Comfort.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Voyah_Dream_Ultra_Comfort.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "smart-3": {
+   "file": "Smart_3_007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Smart_3_007.jpg/960px-Smart_3_007.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart_3_007.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Quzhouliulian"
+  },
+  "smart-5": {
+   "file": "Smart_5_003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Smart_5_003.jpg/960px-Smart_5_003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart_5_003.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Zoerides"
+  },
+  "denza-d9": {
+   "file": "2026_Denza_D9_Performance_AWD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2026_Denza_D9_Performance_AWD.jpg/960px-2026_Denza_D9_Performance_AWD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Denza_D9_Performance_AWD.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "denza-z9gt": {
+   "file": "2024_Denza_Z9_GT_(front).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/2024_Denza_Z9_GT_%28front%29.jpg/960px-2024_Denza_Z9_GT_%28front%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(front).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "User3204"
+  },
+  "bmw-ix3": {
+   "file": "BMW_iX3_NA5_IAA_2025_DSC_1684.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/BMW_iX3_NA5_IAA_2025_DSC_1684.jpg/960px-BMW_iX3_NA5_IAA_2025_DSC_1684.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_iX3_NA5_IAA_2025_DSC_1684.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "bmw-i7": {
+   "file": "BMW_i7_(G70)_China.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/BMW_i7_%28G70%29_China.jpg/960px-BMW_i7_%28G70%29_China.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_i7_(G70)_China.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Dinkun Chen"
+  },
+  "suzuki-e-vitara": {
+   "file": "Suzuki_e_Vitara_Z_4WD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Suzuki_e_Vitara_Z_4WD.jpg/960px-Suzuki_e_Vitara_Z_4WD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Suzuki_e_Vitara_Z_4WD.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "TTTNIS"
+  },
+  "forthing-friday": {
+   "file": "Forthing_Friday_EV_IAA_2023_1X7A0172.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Forthing_Friday_EV_IAA_2023_1X7A0172.jpg/960px-Forthing_Friday_EV_IAA_2023_1X7A0172.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Forthing_Friday_EV_IAA_2023_1X7A0172.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "porsche-cayenne": {
+   "file": "Porsche_Cayenne_Electric_IMG_8088.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Porsche_Cayenne_Electric_IMG_8088.jpg/960px-Porsche_Cayenne_Electric_IMG_8088.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_Electric_IMG_8088.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "kia-pv5": {
+   "file": "Kia_PV5_Cargo_IMG_7825.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kia_PV5_Cargo_IMG_7825.jpg/960px-Kia_PV5_Cargo_IMG_7825.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kia_PV5_Cargo_IMG_7825.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "lexus-es": {
+   "file": "Lexus_ES_350e_XXZM21_White_Nova_GF_(3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Lexus_ES_350e_XXZM21_White_Nova_GF_%283%29.jpg/960px-Lexus_ES_350e_XXZM21_White_Nova_GF_%283%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lexus_ES_350e_XXZM21_White_Nova_GF_(3).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Damian B Oh"
+  },
+  "tesla-m3-rwd-62": {
+   "file": "2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2024_Tesla_Model_3_Highland_Performance_AWD.jpg/960px-2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "tesla-m3-lr-awd-79": {
+   "file": "2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2024_Tesla_Model_3_Highland_Performance_AWD.jpg/960px-2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "tesla-m3-lr-rwd": {
+   "file": "2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2024_Tesla_Model_3_Highland_Performance_AWD.jpg/960px-2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "tesla-m3-perf-79": {
+   "file": "2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2024_Tesla_Model_3_Highland_Performance_AWD.jpg/960px-2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "tesla-my-rwd": {
+   "file": "Tesla_Model_Y_1X7A6211.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tesla_Model_Y_1X7A6211.jpg/960px-Tesla_Model_Y_1X7A6211.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_1X7A6211.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "tesla-my-rwd-62": {
+   "file": "Tesla_Model_Y_Premium_(Facelift)_–_f_05052026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg/960px-Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_(Facelift)_%E2%80%93_f_05052026.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "artist": "© M 93"
+  },
+  "tesla-my-lr": {
+   "file": "Tesla_Model_Y_1X7A6211.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tesla_Model_Y_1X7A6211.jpg/960px-Tesla_Model_Y_1X7A6211.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_1X7A6211.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "tesla-my-lr-awd-79": {
+   "file": "Tesla_Model_Y_Premium_(Facelift)_–_f_05052026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg/960px-Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_(Facelift)_%E2%80%93_f_05052026.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "artist": "© M 93"
+  },
+  "tesla-my-lr-rwd": {
+   "file": "Tesla_Model_Y_Premium_(Facelift)_–_f_05052026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg/960px-Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_(Facelift)_%E2%80%93_f_05052026.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "artist": "© M 93"
+  },
+  "tesla-my-perf": {
+   "file": "Tesla_Model_Y_1X7A6211.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tesla_Model_Y_1X7A6211.jpg/960px-Tesla_Model_Y_1X7A6211.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_1X7A6211.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "tesla-my-l": {
+   "file": "Tesla_Model_Y_L_002.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tesla_Model_Y_L_002.jpg/960px-Tesla_Model_Y_L_002.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_L_002.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
   }
  }
 }
