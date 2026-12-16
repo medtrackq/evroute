@@ -34,12 +34,12 @@
    "artist": "LuvsMG481"
   },
   "byd-m6": {
-   "file": "2023_BYD_e6_SNF7478L_front.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2023_BYD_e6_SNF7478L_front.jpg/960px-2023_BYD_e6_SNF7478L_front.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2023_BYD_e6_SNF7478L_front.jpg",
+   "file": "2024_BYD_M6_(front).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2024_BYD_M6_%28front%29.jpg/960px-2024_BYD_M6_%28front%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_BYD_M6_(front).jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "artist": "LuvsMG481"
+   "artist": "User3204"
   },
   "mg-zs": {
    "file": "MG_ZS_(crossover,_second_generation)_DSC_8542.jpg",
@@ -480,6 +480,574 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "Damian B Oh"
+  },
+  "byd-atto1": {
+   "file": "BYD_Dolphin_Surf_IMG_3831.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/BYD_Dolphin_Surf_IMG_3831.jpg/960px-BYD_Dolphin_Surf_IMG_3831.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IMG_3831.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "byd-seal6": {
+   "file": "2026_BYD_Seal_6_EV_Premium.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2026_BYD_Seal_6_EV_Premium.jpg/960px-2026_BYD_Seal_6_EV_Premium.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_BYD_Seal_6_EV_Premium.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "mg-urban": {
+   "file": "MG4_Urban,_2026_(front).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/MG4_Urban%2C_2026_%28front%29.jpg/960px-MG4_Urban%2C_2026_%28front%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MG4_Urban,_2026_(front).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Ssu"
+  },
+  "mg-es": {
+   "file": "2023_MG_ES.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/2023_MG_ES.jpg/960px-2023_MG_ES.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_MG_ES.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "mg-cyberster": {
+   "file": "MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg/960px-MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mg-im5": {
+   "file": "IM_L6_GIMS_2024_1X7A2393.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/IM_L6_GIMS_2024_1X7A2393.jpg/960px-IM_L6_GIMS_2024_1X7A2393.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:IM_L6_GIMS_2024_1X7A2393.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mg-im6": {
+   "file": "MG_IM6_Auto_Zuerich_2025_DSC_3321.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/MG_IM6_Auto_Zuerich_2025_DSC_3321.jpg/960px-MG_IM6_Auto_Zuerich_2025_DSC_3321.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MG_IM6_Auto_Zuerich_2025_DSC_3321.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "mg-maxus-7": {
+   "file": "Maxus_Mifa_7_001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Maxus_Mifa_7_001.jpg/960px-Maxus_Mifa_7_001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maxus_Mifa_7_001.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "mg-maxus-9": {
+   "file": "Maxus_Mifa_9_Auto_Zuerich_2023_1X7A1156.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Maxus_Mifa_9_Auto_Zuerich_2023_1X7A1156.jpg/960px-Maxus_Mifa_9_Auto_Zuerich_2023_1X7A1156.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maxus_Mifa_9_Auto_Zuerich_2023_1X7A1156.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "neta-vii": {
+   "file": "2024_Neta_V-II_Smart.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/2024_Neta_V-II_Smart.jpg/960px-2024_Neta_V-II_Smart.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Neta_V-II_Smart.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "aion-ut": {
+   "file": "Aion_UT_005.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Aion_UT_005.jpg/960px-Aion_UT_005.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aion_UT_005.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "aion-es": {
+   "file": "GAC_Aion_ES_Suave_Silver_01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/GAC_Aion_ES_Suave_Silver_01.jpg/960px-GAC_Aion_ES_Suave_Silver_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GAC_Aion_ES_Suave_Silver_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Ethan Llamas"
+  },
+  "aion-hyptec-ht": {
+   "file": "Aion_Hyper_HT_001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Aion_Hyper_HT_001.jpg/960px-Aion_Hyper_HT_001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aion_Hyper_HT_001.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Quzhouliulian"
+  },
+  "deepal-s05": {
+   "file": "Changan_Deepal_S05,_Munich_(20250909-P1050606).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Changan_Deepal_S05%2C_Munich_%2820250909-P1050606%29.jpg/960px-Changan_Deepal_S05%2C_Munich_%2820250909-P1050606%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S05,_Munich_(20250909-P1050606).jpg",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Matti Blume"
+  },
+  "deepal-e07": {
+   "file": "Nevo_E07_009.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Nevo_E07_009.jpg/960px-Nevo_E07_009.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nevo_E07_009.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "zeekr-009": {
+   "file": "Zeekr_009_01_China_2023-04-17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Zeekr_009_01_China_2023-04-17.jpg/960px-Zeekr_009_01_China_2023-04-17.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Zeekr_009_01_China_2023-04-17.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Navigator84"
+  },
+  "xpeng-x9": {
+   "file": "XPeng_X9_(2026)_IMG_8194.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/XPeng_X9_%282026%29_IMG_8194.jpg/960px-XPeng_X9_%282026%29_IMG_8194.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:XPeng_X9_(2026)_IMG_8194.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "xpeng-l03": {
+   "file": "XPeng_Mona_M03_006.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/XPeng_Mona_M03_006.jpg/960px-XPeng_Mona_M03_006.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:XPeng_Mona_M03_006.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "volvo-ec40": {
+   "file": "Volvo_EC40_Crystal_White_Pearl_-_front.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Volvo_EC40_Crystal_White_Pearl_-_front.jpg/960px-Volvo_EC40_Crystal_White_Pearl_-_front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Volvo_EC40_Crystal_White_Pearl_-_front.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Ethan Llamas"
+  },
+  "volvo-ex90": {
+   "file": "Volvo_EX90_autoMOBIL_Tübingen_2025_DSC_2740.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Volvo_EX90_autoMOBIL_T%C3%BCbingen_2025_DSC_2740.jpg/960px-Volvo_EX90_autoMOBIL_T%C3%BCbingen_2025_DSC_2740.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Volvo_EX90_autoMOBIL_T%C3%BCbingen_2025_DSC_2740.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "volvo-es90": {
+   "file": "Volvo_ES90_IAA_2025_DSC_1357.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Volvo_ES90_IAA_2025_DSC_1357.jpg/960px-Volvo_ES90_IAA_2025_DSC_1357.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Volvo_ES90_IAA_2025_DSC_1357.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "hyundai-ioniq6": {
+   "file": "Hyundai_Ioniq_6_1X7A7258.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hyundai_Ioniq_6_1X7A7258.jpg/960px-Hyundai_Ioniq_6_1X7A7258.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_6_1X7A7258.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "kia-ev5": {
+   "file": "Kia_EV5_003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Kia_EV5_003.jpg/960px-Kia_EV5_003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kia_EV5_003.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "kia-ev9": {
+   "file": "Kia_EV9_GT-Line_1X7A2506.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Kia_EV9_GT-Line_1X7A2506.jpg/960px-Kia_EV9_GT-Line_1X7A2506.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kia_EV9_GT-Line_1X7A2506.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "toyota-hilux-travo-e": {
+   "file": "2026_Toyota_Hilux_BEV.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2026_Toyota_Hilux_BEV.jpg/960px-2026_Toyota_Hilux_BEV.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Toyota_Hilux_BEV.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "TTTNIS"
+  },
+  "bmw-i4": {
+   "file": "BMW_i4_eDrive40_M_Sport_(G26)_front.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/BMW_i4_eDrive40_M_Sport_%28G26%29_front.jpg/960px-BMW_i4_eDrive40_M_Sport_%28G26%29_front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_i4_eDrive40_M_Sport_(G26)_front.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Tokumeigakarinoaoshima"
+  },
+  "bmw-i5": {
+   "file": "BMW_G60E_i5_eDrive40_Alpine_White_(3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/BMW_G60E_i5_eDrive40_Alpine_White_%283%29.jpg/960px-BMW_G60E_i5_eDrive40_Alpine_White_%283%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_G60E_i5_eDrive40_Alpine_White_(3).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Damian B Oh"
+  },
+  "bmw-ix-xdrive50": {
+   "file": "BMW_I20_iX_xDrive50_Sport_Mineral_White_Metallic_(14).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/BMW_I20_iX_xDrive50_Sport_Mineral_White_Metallic_%2814%29.jpg/960px-BMW_I20_iX_xDrive50_Sport_Mineral_White_Metallic_%2814%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_I20_iX_xDrive50_Sport_Mineral_White_Metallic_(14).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Damian B Oh"
+  },
+  "bmw-ix2": {
+   "file": "BMW_iX2_xDrive30_M_Sport_(U10)_front.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/BMW_iX2_xDrive30_M_Sport_%28U10%29_front.jpg/960px-BMW_iX2_xDrive30_M_Sport_%28U10%29_front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_iX2_xDrive30_M_Sport_(U10)_front.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Tokumeigakarinoaoshima"
+  },
+  "mercedes-cla": {
+   "file": "Mercedes-Benz_CLA_220_4MATIC_AMG_Line_(C_178)_–_f_11052026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mercedes-Benz_CLA_220_4MATIC_AMG_Line_%28C_178%29_%E2%80%93_f_11052026.jpg/960px-Mercedes-Benz_CLA_220_4MATIC_AMG_Line_%28C_178%29_%E2%80%93_f_11052026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_220_4MATIC_AMG_Line_(C_178)_%E2%80%93_f_11052026.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "artist": "© M 93"
+  },
+  "mercedes-eqb": {
+   "file": "MERCEDES-EQ_EQB_China_(2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/MERCEDES-EQ_EQB_China_%282%29.jpg/960px-MERCEDES-EQ_EQB_China_%282%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MERCEDES-EQ_EQB_China_(2).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Dinkun Chen"
+  },
+  "mercedes-eqe-350": {
+   "file": "Mercedes-Benz_V295_500_1X7A6809.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Mercedes-Benz_V295_500_1X7A6809.jpg/960px-Mercedes-Benz_V295_500_1X7A6809.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_V295_500_1X7A6809.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mercedes-eqe-suv": {
+   "file": "Mercedes-Benz_X294_IMG_8675.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mercedes-Benz_X294_IMG_8675.jpg/960px-Mercedes-Benz_X294_IMG_8675.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X294_IMG_8675.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mercedes-eqs-450": {
+   "file": "24_Mercedes-Benz_EQS_V297_1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/24_Mercedes-Benz_EQS_V297_1.jpg/960px-24_Mercedes-Benz_EQS_V297_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:24_Mercedes-Benz_EQS_V297_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Benespit"
+  },
+  "mercedes-eqs-suv": {
+   "file": "Mercedes-Benz_X296_1X7A1725.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Mercedes-Benz_X296_1X7A1725.jpg/960px-Mercedes-Benz_X296_1X7A1725.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X296_1X7A1725.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mercedes-g580": {
+   "file": "Mercedes-Benz_G_580_with_EQ_Technology_DSC_8256.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Mercedes-Benz_G_580_with_EQ_Technology_DSC_8256.jpg/960px-Mercedes-Benz_G_580_with_EQ_Technology_DSC_8256.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G_580_with_EQ_Technology_DSC_8256.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "wuling-bingo": {
+   "file": "Wuling_Bingo_IMG001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Wuling_Bingo_IMG001.jpg/960px-Wuling_Bingo_IMG001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wuling_Bingo_IMG001.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Zotyefan"
+  },
+  "wuling-darion": {
+   "file": "Wuling_Starlight_730_EV_010.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Wuling_Starlight_730_EV_010.jpg/960px-Wuling_Starlight_730_EV_010.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wuling_Starlight_730_EV_010.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "wuling-porta": {
+   "file": "2026_Wuling_Porta_EV_Premium.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/2026_Wuling_Porta_EV_Premium.jpg/960px-2026_Wuling_Porta_EV_Premium.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Wuling_Porta_EV_Premium.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "avatr-11": {
+   "file": "2022_Avatr_11_(front).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2022_Avatr_11_%28front%29.jpg/960px-2022_Avatr_11_%28front%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2022_Avatr_11_(front).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "User3204"
+  },
+  "avatr-07": {
+   "file": "Avatr_07_003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Avatr_07_003.jpg/960px-Avatr_07_003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Avatr_07_003.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "changan-lumin": {
+   "file": "Changan_Lumin_001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Changan_Lumin_001.jpg/960px-Changan_Lumin_001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Changan_Lumin_001.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Quzhouliulian"
+  },
+  "changan-nevo-q05": {
+   "file": "Moscow,_Changan_Nevo_Q05_silver,_Oct_2026_02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Moscow%2C_Changan_Nevo_Q05_silver%2C_Oct_2026_02.jpg/960px-Moscow%2C_Changan_Nevo_Q05_silver%2C_Oct_2026_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Changan_Nevo_Q05_silver,_Oct_2026_02.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Retired electrician"
+  },
+  "lexus-rz": {
+   "file": "Lexus_RZ_450e_(XEBM15)_1X7A0836.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Lexus_RZ_450e_%28XEBM15%29_1X7A0836.jpg/960px-Lexus_RZ_450e_%28XEBM15%29_1X7A0836.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lexus_RZ_450e_(XEBM15)_1X7A0836.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "porsche-taycan": {
+   "file": "2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg/960px-2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "porsche-macan": {
+   "file": "Porsche_Macan_(XAB)_IMG_2425.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Porsche_Macan_%28XAB%29_IMG_2425.jpg/960px-Porsche_Macan_%28XAB%29_IMG_2425.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_(XAB)_IMG_2425.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "audi-q6-etron": {
+   "file": "2025_Audi_Q6_e-tron_quattro_Premium_Plus_in_Plasma_Blue,_front_left.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/2025_Audi_Q6_e-tron_quattro_Premium_Plus_in_Plasma_Blue%2C_front_left.jpg/960px-2025_Audi_Q6_e-tron_quattro_Premium_Plus_in_Plasma_Blue%2C_front_left.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2025_Audi_Q6_e-tron_quattro_Premium_Plus_in_Plasma_Blue,_front_left.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Mr.choppers"
+  },
+  "audi-q8-etron": {
+   "file": "Audi_Q8_e-tron_IAA_2023_1X7A0616.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Audi_Q8_e-tron_IAA_2023_1X7A0616.jpg/960px-Audi_Q8_e-tron_IAA_2023_1X7A0616.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi_Q8_e-tron_IAA_2023_1X7A0616.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "audi-etron-gt": {
+   "file": "Audi_e-tron_GT_DSC_7343.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Audi_e-tron_GT_DSC_7343.jpg/960px-Audi_e-tron_GT_DSC_7343.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi_e-tron_GT_DSC_7343.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "lotus-eletre": {
+   "file": "Lotus_Eletre_IAA_2023_1X7A0668.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lotus_Eletre_IAA_2023_1X7A0668.jpg/960px-Lotus_Eletre_IAA_2023_1X7A0668.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lotus_Eletre_IAA_2023_1X7A0668.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "lotus-emeya": {
+   "file": "Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg/960px-Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "rolls-royce-spectre": {
+   "file": "2023_Rolls-Royce_Spectre.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2023_Rolls-Royce_Spectre.jpg/960px-2023_Rolls-Royce_Spectre.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Rolls-Royce_Spectre.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "User3204"
+  },
+  "mini-cooper-se": {
+   "file": "Mini_Hatch_(J01)_IMG_8798.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Mini_Hatch_%28J01%29_IMG_8798.jpg/960px-Mini_Hatch_%28J01%29_IMG_8798.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mini_Hatch_(J01)_IMG_8798.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "mini-aceman": {
+   "file": "Mini_Aceman_DSC_7118.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Mini_Aceman_DSC_7118.jpg/960px-Mini_Aceman_DSC_7118.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mini_Aceman_DSC_7118.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "mini-countryman": {
+   "file": "Mini_Countryman_(U25)_SE_IAA_2023_1X7A0735.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Mini_Countryman_%28U25%29_SE_IAA_2023_1X7A0735.jpg/960px-Mini_Countryman_%28U25%29_SE_IAA_2023_1X7A0735.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mini_Countryman_(U25)_SE_IAA_2023_1X7A0735.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "smart-1": {
+   "file": "Smart_Hashtag_1_IMG_7328.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Smart_Hashtag_1_IMG_7328.jpg/960px-Smart_Hashtag_1_IMG_7328.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart_Hashtag_1_IMG_7328.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "omoda-c5": {
+   "file": "Omoda_E5_IMG_8105.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Omoda_E5_IMG_8105.jpg/960px-Omoda_E5_IMG_8105.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Omoda_E5_IMG_8105.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "jaecoo-6": {
+   "file": "Jaecoo_J6_EV_Long_range_RWD_in_Thailand_Motor_Expo_2024.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Jaecoo_J6_EV_Long_range_RWD_in_Thailand_Motor_Expo_2024.jpg/960px-Jaecoo_J6_EV_Long_range_RWD_in_Thailand_Motor_Expo_2024.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jaecoo_J6_EV_Long_range_RWD_in_Thailand_Motor_Expo_2024.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Pongmai3194"
+  },
+  "chery-q": {
+   "file": "Chery_Q.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Chery_Q.jpg/960px-Chery_Q.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chery_Q.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Ftonview"
+  },
+  "chery-v23": {
+   "file": "ICar_V23_005_(cropped).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/ICar_V23_005_%28cropped%29.jpg/960px-ICar_V23_005_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ICar_V23_005_(cropped).jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "leapmotor-c10": {
+   "file": "Leapmotor_C10_Leonberg_2026_IMG_8600_(cropped).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg/960px-Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_C10_Leonberg_2026_IMG_8600_(cropped).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander Migl"
+  },
+  "leapmotor-b10": {
+   "file": "Leapmotor_B10_IAA_2025_DSC_2067.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Leapmotor_B10_IAA_2025_DSC_2067.jpg/960px-Leapmotor_B10_IAA_2025_DSC_2067.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_IAA_2025_DSC_2067.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alexander-93"
+  },
+  "geely-ex5": {
+   "file": "Geely_Galaxy_E5_001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Geely_Galaxy_E5_001.jpg/960px-Geely_Galaxy_E5_001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Geely_Galaxy_E5_001.jpg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "JustAnotherCarDesigner"
+  },
+  "geely-ex2": {
+   "file": "2025_Geely_EX2_Max.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/2025_Geely_EX2_Max.jpg/960px-2025_Geely_EX2_Max.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2025_Geely_EX2_Max.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "riddara-rd6": {
+   "file": "2022_Radar_RD6_(front).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/2022_Radar_RD6_%28front%29.jpg/960px-2022_Radar_RD6_%28front%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2022_Radar_RD6_(front).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "User3204"
+  },
+  "firefly": {
+   "file": "Nio_Firefly_front_view_(June_20,_2025).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Nio_Firefly_front_view_%28June_20%2C_2025%29.jpg/960px-Nio_Firefly_front_view_%28June_20%2C_2025%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nio_Firefly_front_view_(June_20,_2025).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "茅野ふたば"
+  },
+  "honda-en1": {
+   "file": "2024_Honda_e-N1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/2024_Honda_e-N1.jpg/960px-2024_Honda_e-N1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Honda_e-N1.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "honda-en2": {
+   "file": "2024_GAC-Honda_e꞉NP2_(front).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2024_GAC-Honda_e%EA%9E%89NP2_%28front%29.jpg/960px-2024_GAC-Honda_e%EA%9E%89NP2_%28front%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_GAC-Honda_e%EA%9E%89NP2_(front).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "User3204"
+  },
+  "isuzu-dmax-ev": {
+   "file": "2025_Isuzu_D-Max_EV_Front.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/2025_Isuzu_D-Max_EV_Front.jpg/960px-2025_Isuzu_D-Max_EV_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2025_Isuzu_D-Max_EV_Front.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Vauxford"
+  },
+  "jy-air": {
+   "file": "2024_Juneyao_JY_Air_Plus.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/2024_Juneyao_JY_Air_Plus.jpg/960px-2024_Juneyao_JY_Air_Plus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Juneyao_JY_Air_Plus.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Chanokchon"
+  },
+  "mazda-6e": {
+   "file": "Mazda_6e_Fastback_(GIIAS_2026).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Mazda_6e_Fastback_%28GIIAS_2026%29.jpg/960px-Mazda_6e_Fastback_%28GIIAS_2026%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mazda_6e_Fastback_(GIIAS_2026).jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Sulthan Naufal"
   },
   "tesla-m3-rwd-62": {
    "file": "2024_Tesla_Model_3_Highland_Performance_AWD.jpg",
