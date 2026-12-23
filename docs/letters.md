@@ -29,7 +29,7 @@
 | 4 | `letter-onion.md` | MD อรุณ พลัส (on-ion) | แบบฟอร์ม arunplus.com | 97 / ~2 | ยังไม่ส่ง |
 | 5 | `letter-EPPO.md` | ผู้อำนวยการ สนพ. · ขอใช้ข้อมูล National Access Point | saraban@eppo.go.th | – | ยังไม่ส่ง · ไม่เร่ง (ยังศึกษา) |
 
-ยังไม่ได้ร่าง (เล็กกว่า 100 สถานี หรือหาช่องทางไม่เจอ): ESPRO (107 สถานี ส่วนใหญ่ AC) · Phithan Green / Plux (99) · Charge+ (48 มี roaming กับ กฟผ.) · สมาชิก MoU EVAT รายเล็ก (GAC Aion, Chosen, Charge24, Hopcar, GeoNine, Gridwiz, BluWell) · Tesla (ไม่ทำ roaming)
+ยังไม่ได้ร่าง (เล็กกว่า 100 สถานี หรือหาช่องทางไม่เจอ): **Huawei** (หัวชาร์จ 600 kW เช่นที่บางจาก บางนา-ตราด ส่งสถานะเรียลไทม์ให้ PugEV ยังไม่รู้ว่าใครเป็นผู้ให้บริการและติดต่อทางไหน) · ESPRO (107 สถานี ส่วนใหญ่ AC) · Phithan Green / Plux (99) · Charge+ (48 มี roaming กับ กฟผ.) · สมาชิก MoU EVAT รายเล็ก (GAC Aion, Chosen, Charge24, Hopcar, GeoNine, Gridwiz, BluWell) · Tesla (ไม่ทำ roaming)
 
 ## จดหมายอื่น
 
