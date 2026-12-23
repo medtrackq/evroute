@@ -219,6 +219,7 @@ create table if not exists ocpi_parties (
   id text primary key,                 -- our short name for the connection, e.g. pea-volta
   name text not null,
   network text,                        -- the network name in the app (operators.json), e.g. PEA VOLTA
+  networks jsonb,                      -- a hub only: operator party_id -> network name, e.g. {"PEA": "PEA VOLTA"}
   replace boolean not null default false, -- drop other sources' stations of that network once connected
   mode text,                           -- we: they gave us a token · they: we gave them one
   versions_url text,

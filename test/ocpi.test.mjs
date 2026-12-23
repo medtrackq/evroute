@@ -82,16 +82,21 @@ test('energy price with VAT, and none without an ENERGY component', () => {
 
 test('PUT and PATCH at location, EVSE and connector level', () => {
   const locs = new Map();
-  assert.equal(applyLocation(locs, 'PATCH', ['LOC1'], { name: 'x' }), 2003);
-  assert.equal(applyLocation(locs, 'PUT', ['LOC1'], LOC()), 1000);
-  assert.equal(applyLocation(locs, 'PATCH', ['LOC1', 'E1'], { status: 'CHARGING', last_updated: '2026-12-23T04:00:00Z' }), 1000);
-  assert.equal(locs.get('LOC1').evses[0].status, 'CHARGING');
-  assert.equal(locs.get('LOC1').last_updated, '2026-12-23T04:00:00Z');
-  assert.equal(applyLocation(locs, 'PATCH', ['LOC1', 'E1', '2'], { max_electric_power: 60000 }), 1000);
-  assert.equal(locs.get('LOC1').evses[0].connectors[1].max_electric_power, 60000);
-  assert.equal(applyLocation(locs, 'PUT', ['LOC1', 'E9'], { uid: 'E9', status: 'AVAILABLE', connectors: [] }), 1000);
-  assert.equal(locs.get('LOC1').evses.length, 5);
-  assert.equal(applyLocation(locs, 'PATCH', ['LOC1', 'NOPE'], { status: 'AVAILABLE' }), 2003);
+  const at = (...a) => applyLocation(locs, ...a, 'TH', 'ABC');
+  assert.equal(at('PATCH', ['LOC1'], { name: 'x' }), 2003);
+  assert.equal(at('PUT', ['LOC1'], LOC()), 1000);
+  assert.equal(at('PATCH', ['LOC1', 'E1'], { status: 'CHARGING', last_updated: '2026-12-23T04:00:00Z' }), 1000);
+  const loc = locs.get('TH*ABC*LOC1');
+  assert.equal(loc.evses[0].status, 'CHARGING');
+  assert.equal(loc.last_updated, '2026-12-23T04:00:00Z');
+  assert.equal(at('PATCH', ['LOC1', 'E1', '2'], { max_electric_power: 60000 }), 1000);
+  assert.equal(loc.evses[0].connectors[1].max_electric_power, 60000);
+  assert.equal(at('PUT', ['LOC1', 'E9'], { uid: 'E9', status: 'AVAILABLE', connectors: [] }), 1000);
+  assert.equal(loc.evses.length, 5);
+  assert.equal(at('PATCH', ['LOC1', 'NOPE'], { status: 'AVAILABLE' }), 2003);
+  // the same location id from another operator (through a hub) is another location
+  assert.equal(applyLocation(locs, 'PUT', ['LOC1'], { ...LOC(), party_id: 'XYZ' }, 'TH', 'XYZ'), 1000);
+  assert.equal(locs.size, 2);
 });
 
 // A pretend operator (CPO) behind a fetch function: versions, credentials and paged locations.
@@ -192,7 +197,7 @@ test('pushed locations and status changes land in memory', async () => {
   const h = { authorization: tokenHeader('ours-1') };
   assert.equal((await handle(s, 'PUT', '/ocpi/2.2.1/locations/TH/ABC/LOC1', h, LOC())).status, 200);
   assert.equal((await handle(s, 'PATCH', '/ocpi/2.2.1/locations/TH/ABC/LOC1/E2', h, { status: 'AVAILABLE', last_updated: '2026-12-23T05:00:00Z' })).status, 200);
-  assert.equal(s.locations.get('abc').get('LOC1').evses[1].status, 'AVAILABLE');
+  assert.equal(s.locations.get('abc').get('TH*ABC*LOC1').evses[1].status, 'AVAILABLE');
   assert.equal((await handle(s, 'GET', '/ocpi/2.2.1/locations/TH/ABC/LOC1/E2', h, null)).body.data.status, 'AVAILABLE');
   assert.equal((await handle(s, 'PUT', '/ocpi/2.2.1/locations/TH/XYZ/LOC1', h, LOC())).status, 400); // not their party id
   assert.equal((await handle(s, 'PATCH', '/ocpi/2.2.1/locations/TH/ABC/NOPE', h, { name: 'x' })).status, 404);
@@ -201,4 +206,15 @@ test('pushed locations and status changes land in memory', async () => {
   assert.equal((await handle(s, 'DELETE', '/ocpi/2.2.1/credentials', h, null)).status, 200);
   assert.equal(s.parties.get('abc').status, 'off');
   assert.equal((await handle(s, 'GET', '/ocpi/versions', h, null)).status, 401);
+});
+
+test('a hub relays several operators: each location keeps its own operator and id', async () => {
+  const s = state([{ id: 'hub', name: 'Roaming hub', token_ours: 'ours-h', status: 'connected', roles: [{ role: 'HUB', country_code: 'TH', party_id: 'HUB' }], networks: { PEA: 'PEA VOLTA' } }]);
+  const h = { authorization: tokenHeader('ours-h') };
+  assert.equal((await handle(s, 'PUT', '/ocpi/2.2.1/locations/TH/PEA/L1', h, { ...LOC(), party_id: 'PEA', id: 'L1' })).status, 200);
+  assert.equal((await handle(s, 'PUT', '/ocpi/2.2.1/locations/TH/ZZZ/L1', h, { ...LOC(), party_id: 'ZZZ', id: 'L1', operator: { name: 'Other CPO' } })).status, 200);
+  const party = s.parties.get('hub');
+  const sts = [...s.locations.get('hub').values()].map((l) => fromOCPI(l, party));
+  assert.deepEqual(sts.map((x) => x.id), ['ocpi:hub:TH*PEA*L1', 'ocpi:hub:TH*ZZZ*L1']);
+  assert.deepEqual(sts.map((x) => x.op), ['PEA VOLTA', 'Other CPO']);
 });

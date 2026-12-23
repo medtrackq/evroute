@@ -305,7 +305,7 @@ const OCPI_CFG = {
   name: 'EVROUTE', website: 'https://evroute.info',
 };
 const OCPI_INCREMENT = 5 * 60 * 1000, OCPI_FULL = 6 * HOUR, OCPI_STALE_MIN = 30;
-const OCPI_FIELDS = ['id', 'name', 'network', 'replace', 'mode', 'versions_url', 'token_ours', 'token_theirs', 'endpoints', 'roles', 'status', 'last_sync', 'full_sync', 'synced_at', 'last_error', 'locations', 'created_at'];
+const OCPI_FIELDS = ['id', 'name', 'network', 'networks', 'replace', 'mode', 'versions_url', 'token_ours', 'token_theirs', 'endpoints', 'roles', 'status', 'last_sync', 'full_sync', 'synced_at', 'last_error', 'locations', 'created_at'];
 const ocpiState = {
   cfg: OCPI_CFG, parties: new Map(), locations: new Map(), tariffs: new Map(), fetchFn: fetch,
   save: (p) => (stats ? stats.upsert('ocpi_parties', { ...Object.fromEntries(OCPI_FIELDS.map((k) => [k, p[k] ?? null])), updated_at: new Date().toISOString() }) : Promise.resolve()),
@@ -346,7 +346,7 @@ async function syncParty(p, full) {
   try {
     const list = await ocpi.pull(ocpiState.fetchFn, p.endpoints.locations, p.token_theirs, { dateFrom: full ? null : p.synced_at });
     const locs = full ? new Map() : (ocpiState.locations.get(p.id) || new Map());
-    for (const loc of list) if (loc && loc.id) locs.set(String(loc.id), loc);
+    for (const loc of list) if (loc && loc.id) locs.set(ocpi.locKey(loc.country_code, loc.party_id, loc.id), loc);
     ocpiState.locations.set(p.id, locs);
     if (p.endpoints.tariffs && full) {
       const tf = await ocpi.pull(ocpiState.fetchFn, p.endpoints.tariffs, p.token_theirs).catch((err) => { report('ocpi tariffs', p.id, err.message); return null; });
