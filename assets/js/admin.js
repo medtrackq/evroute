@@ -24,7 +24,7 @@
   var PROBLEMS = { broken: 'เครื่องเสีย', no_plug: 'ไม่มีหัวที่ใช้ได้', queue: 'คิวยาว', slow: 'ชาร์จช้า', closed: 'ปิด', blocked: 'รถอื่นจอดขวาง', app: 'แอปมีปัญหา', other: 'อื่น ๆ' };
   var LANGS = { th: 'ไทย', en: 'English', zh: '中文' };
   var SOURCE_NAMES = { tiktok: 'TikTok', facebook: 'Facebook', 'fb-group': 'กลุ่ม Facebook', line: 'LINE', youtube: 'YouTube', instagram: 'Instagram', pantip: 'Pantip', google: 'Google ค้นหา', bing: 'Bing', x: 'X (Twitter)', web: 'เว็บอื่น' };
-  var SOURCES = { curated: 'สถานีที่รวบรวมเอง', osm: 'OpenStreetMap', ocm: 'Open Charge Map', places: 'ร้าน/ห้องน้ำรอบสถานี', user: 'สถานีที่ผู้ใช้เพิ่ม' };
+  var SOURCES = { curated: 'สถานีที่รวบรวมเอง', osm: 'OpenStreetMap', ocm: 'Open Charge Map', places: 'ร้าน/ห้องน้ำรอบสถานี', user: 'สถานีที่ผู้ใช้เพิ่ม', ocpi: 'ระบบของผู้ให้บริการ (OCPI)' };
 
   function session() { try { return JSON.parse(localStorage.getItem('auth')); } catch (e) { return null; } }
 
@@ -519,9 +519,80 @@
     if (b) placeForm(placeList().filter(function (x) { return x.place.id === b.dataset.id; })[0]);
   });
 
+  // ---------- operators' own data (OCPI) ----------
+  // "they": we make a token and send it with our versions URL; the operator registers with it.
+  // "we": the operator sends us their versions URL and a token; we register with them.
+  var OF = { mode: 'they' };
+  var OCPI_STATUS = { waiting: '⏳ รอผู้ให้บริการเชื่อมต่อ', connected: '✅ เชื่อมต่อแล้ว', off: '⏸ ปิดอยู่' };
+  function loadOcpi() {
+    return api('/api/admin/ocpi').then(function (d) {
+      $('adm-ocpi').hidden = false;
+      $('ocpi-ours').innerHTML = 'ข้อมูลฝั่งเรา (ใส่ในจดหมายและส่งให้ฝ่ายไอทีของผู้ให้บริการ): versions URL <code>' + esc(d.ours.versions_url) + '</code> · country_code <code>' + esc(d.ours.country_code) + '</code> · party_id <code>' + esc(d.ours.party_id) + '</code> · role EMSP · อ่านอย่างเดียว';
+      var rows = (d.parties || []).map(function (p) {
+        var invite = p.invite ? '<br><span class="hint">ส่งให้ผู้ให้บริการ (ทางอีเมลที่ปลอดภัย ไม่ใช่แชตกลุ่ม): versions URL <code>' + esc(p.invite.versions_url) + '</code> · token <code>' + esc(p.invite.token) + '</code></span>' : '';
+        return [esc(p.name) + '<br><span class="hint">' + esc(p.id) + (p.roles && p.roles[0] ? ' · ' + esc(p.roles[0].country_code + '-' + p.roles[0].party_id) : '') + '</span>' + invite,
+          (OCPI_STATUS[p.status] || esc(p.status)) + (p.last_error ? '<br><span class="adm-err">' + esc(p.last_error) + '</span>' : ''),
+          esc(p.network || '–') + (p.replace ? '<br><span class="hint">ใช้แทนข้อมูลเดิม</span>' : ''),
+          num(p.locations) + ' สถานี' + (p.live ? '<br><span class="hint">มีสถานะหัวว่าง ' + num(p.live) + '</span>' : ''),
+          when(p.last_sync),
+          (p.status === 'connected' ? '<button type="button" class="btn" data-ocpi-sync="' + esc(p.id) + '">ดึงข้อมูลใหม่</button> ' : '') +
+          (p.status === 'connected' ? '<button type="button" class="btn" data-ocpi-off="' + esc(p.id) + '">ปิด</button> ' : p.status === 'off' && p.endpoints.length ? '<button type="button" class="btn" data-ocpi-on="' + esc(p.id) + '">เปิด</button> ' : '') +
+          '<button type="button" class="btn sheet__danger" data-ocpi-del="' + esc(p.id) + '">ลบ</button>'];
+      });
+      $('ocpi-list').innerHTML = rows.length ? table(['ผู้ให้บริการ', 'สถานะ', 'เครือข่ายในแอป', 'ข้อมูล', 'ดึงล่าสุด', ''], rows)
+        : '<p class="hint">ยังไม่มีผู้ให้บริการที่เชื่อมต่อ เมื่อผู้ให้บริการตอบรับจดหมาย ให้กดปุ่มด้านล่างตามแบบที่เขาสะดวก</p>';
+    }, function () {});
+  }
+  function ocpiForm(mode) {
+    OF.mode = mode;
+    $('ocpi-form').hidden = false;
+    $('ocpi-form-title').textContent = mode === 'they' ? 'เราส่ง token ให้ผู้ให้บริการ' : 'ผู้ให้บริการส่ง token มาให้เรา';
+    document.querySelectorAll('#ocpi-form .ocpi-we').forEach(function (el) { el.hidden = mode !== 'we'; });
+    $('of-submit').textContent = mode === 'they' ? 'สร้าง token' : 'เชื่อมต่อ';
+    $('of-help').textContent = mode === 'they'
+      ? 'กดสร้าง token แล้วส่ง versions URL กับ token ที่ได้ให้ฝ่ายไอทีของผู้ให้บริการ เขาจะเชื่อมต่อเข้ามาเอง สถานะจะเปลี่ยนเป็น "เชื่อมต่อแล้ว"'
+      : 'วาง versions URL และ token ที่ผู้ให้บริการส่งมา แล้วกดเชื่อมต่อ ระบบจะลงทะเบียนกับเขาและเริ่มดึงข้อมูลทันที';
+    $('of-err').textContent = '';
+    var nets = Object.keys(window.EVOperators || {}).filter(function (k) { return k.charAt(0) !== '_'; });
+    $('of-network').innerHTML = '<option value="">(ไม่ผูกกับเครือข่ายเดิม)</option>' + nets.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+    $('of-name').focus();
+  }
+  fetch('data/operators.json').then(function (r) { return r.json(); }).then(function (d) { window.EVOperators = d; }).catch(function () {});
+  $('ocpi-new-they').addEventListener('click', function () { ocpiForm('they'); });
+  $('ocpi-new-we').addEventListener('click', function () { ocpiForm('we'); });
+  $('of-cancel').addEventListener('click', function () { $('ocpi-form').hidden = true; });
+  $('ocpi-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('of-err').textContent = OF.mode === 'we' ? 'กำลังเชื่อมต่อกับระบบของผู้ให้บริการ…' : '';
+    api('/api/admin/ocpi', { method: 'POST', body: JSON.stringify({
+      action: OF.mode === 'they' ? 'invite' : 'connect', name: $('of-name').value, id: $('of-id').value.trim(), network: $('of-network').value,
+      replace: $('of-replace').checked, versions_url: $('of-url').value.trim(), token: $('of-token').value.trim(),
+    }) }).then(function () { $('of-token').value = ''; $('ocpi-form').hidden = true; loadOcpi(); }, function (err) { $('of-err').textContent = err.message; });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ocpi-sync],[data-ocpi-off],[data-ocpi-on],[data-ocpi-del]');
+    if (!b) return;
+    var id = b.dataset.ocpiSync || b.dataset.ocpiOff || b.dataset.ocpiOn || b.dataset.ocpiDel;
+    var fail = function (err) { alert(err.message); };
+    if (b.dataset.ocpiDel) {
+      if (!confirm('ลบการเชื่อมต่อ ' + id + '? สถานีจากผู้ให้บริการรายนี้จะหายจากแอป')) return;
+      api('/api/admin/ocpi?id=' + encodeURIComponent(id), { method: 'DELETE' }).then(loadOcpi, fail);
+      return;
+    }
+    b.disabled = true;
+    if (b.dataset.ocpiSync) { api('/api/admin/ocpi', { method: 'POST', body: JSON.stringify({ action: 'sync', id: id }) }).then(loadOcpi, fail); return; }
+    // On or off, keeping the name and network settings as they are.
+    api('/api/admin/ocpi').then(function (d) {
+      var p = (d.parties || []).filter(function (x) { return x.id === id; })[0];
+      if (!p) return null;
+      return api('/api/admin/ocpi', { method: 'POST', body: JSON.stringify({ action: 'update', id: id, name: p.name, network: p.network || '', replace: !!p.replace, status: b.dataset.ocpiOff ? 'off' : 'connected' }) });
+    }).then(loadOcpi, fail);
+  });
+
   $('adm-reload').addEventListener('click', loadAll);
   loadAll();
   loadCars();
   loadPlaces();
+  loadOcpi();
   setInterval(function () { if (!document.hidden) loadAll(); }, 60000);
 })();

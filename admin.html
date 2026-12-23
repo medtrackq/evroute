@@ -58,6 +58,32 @@
       </form>
       <div id="car-list"></div>
     </section>
+    <section class="card adm-card" id="adm-ocpi" hidden>
+      <h2>ข้อมูลจากผู้ให้บริการ (OCPI) <small>เชื่อมระบบของผู้ให้บริการสถานีชาร์จ ได้รายชื่อสถานีและสถานะหัวว่างตรงจากระบบของเขา</small></h2>
+      <p class="hint" id="ocpi-ours"></p>
+      <div id="ocpi-list"></div>
+      <div class="adm-cars__bar">
+        <button type="button" class="btn btn--primary" id="ocpi-new-they">+ เราส่ง token ให้ผู้ให้บริการ</button>
+        <button type="button" class="btn" id="ocpi-new-we">+ ผู้ให้บริการส่ง token มาให้เรา</button>
+      </div>
+      <form id="ocpi-form" class="adm-carform" hidden novalidate>
+        <h3 id="ocpi-form-title">เพิ่มผู้ให้บริการ</h3>
+        <div class="adm-carform__grid">
+          <label>ชื่อผู้ให้บริการ<input id="of-name" class="field" maxlength="80" placeholder="เช่น PEA VOLTA"></label>
+          <label>รหัส (ภาษาอังกฤษ)<input id="of-id" class="field" maxlength="20" placeholder="เช่น pea-volta"></label>
+          <label>ชื่อเครือข่ายในแอป<select id="of-network" class="field"></select></label>
+          <label class="adm-check"><input type="checkbox" id="of-replace"> ใช้แทนข้อมูลเดิมของเครือข่ายนี้ (สถานีที่ไม่อยู่ในระบบของเขาจะหายจากแอป)</label>
+          <label class="adm-carform__wide ocpi-we">versions URL ที่ผู้ให้บริการให้มา<input id="of-url" class="field" placeholder="https://.../ocpi/versions"></label>
+          <label class="adm-carform__wide ocpi-we">token ที่ผู้ให้บริการให้มา<input id="of-token" class="field" autocomplete="off" placeholder="วางที่นี่เท่านั้น ห้ามส่งในแชต"></label>
+        </div>
+        <p class="hint" id="of-help"></p>
+        <p class="sheet__msg" id="of-err" role="alert"></p>
+        <div class="adm-carform__acts">
+          <button type="submit" class="btn btn--primary" id="of-submit">เชื่อมต่อ</button>
+          <button type="button" class="btn" id="of-cancel">ยกเลิก</button>
+        </div>
+      </form>
+    </section>
     <section class="card adm-card" id="adm-places" hidden>
       <h2>ที่แวะระหว่างทาง <small id="place-count">เพิ่มหรือแก้ที่นี่ ผู้ใช้เห็นทันที ไม่ต้อง deploy</small></h2>
       <div class="adm-cars__bar">

@@ -212,4 +212,29 @@ create table if not exists settings (
 );
 alter table settings enable row level security;
 
-revoke all on plans, events, charges, trips, car_usage, app_opens, station_reports, car_consumption, car_returns, signup_funnel, errors, feedback, cars, sweeps, swept_places, settings, trip_places from anon, authenticated;
+-- Charging operators who share their stations and live status with us over OCPI 2.2.1
+-- (lib/ocpi.mjs, admin page). token_ours: the token they call us with; token_theirs: the one we call
+-- them with. Secrets: only the server (service key) reads this table.
+create table if not exists ocpi_parties (
+  id text primary key,                 -- our short name for the connection, e.g. pea-volta
+  name text not null,
+  network text,                        -- the network name in the app (operators.json), e.g. PEA VOLTA
+  replace boolean not null default false, -- drop other sources' stations of that network once connected
+  mode text,                           -- we: they gave us a token · they: we gave them one
+  versions_url text,
+  token_ours text,
+  token_theirs text,
+  endpoints jsonb,
+  roles jsonb,
+  status text not null default 'waiting', -- waiting / connected / off
+  last_sync timestamptz,
+  full_sync timestamptz,
+  synced_at timestamptz,
+  last_error text,
+  locations integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table ocpi_parties enable row level security;
+
+revoke all on plans, events, charges, trips, car_usage, app_opens, station_reports, car_consumption, car_returns, signup_funnel, errors, feedback, cars, sweeps, swept_places, settings, trip_places, ocpi_parties from anon, authenticated;

@@ -2,6 +2,13 @@
 // runs were translated from every Thai run in the source; add a phrase where word order reads wrong.
 I18N.load({
   phrases: {
+    "🟢 ว่าง # จาก # หัว": "🟢 # of # chargers free",
+    "🔴 ใช้ไม่ได้ทุกหัว": "🔴 All chargers out of service",
+    "🟠 ไม่ว่างตอนนี้ (# หัว)": "🟠 All busy right now (# chargers)",
+    "ใช้ไม่ได้ # หัว": "# out of service",
+    "อัปเดตเมื่อสักครู่": "updated just now",
+    "อัปเดต # นาทีที่แล้ว": "updated # min ago",
+    "จากระบบของผู้ให้บริการ": "from the operator's own system",
     "· หรือจองช่วง": "· or book",
     "(ถึงก่อน": "(arriving by",
     "🕐 ถึงราว": "🕐 Arrive around",

@@ -536,7 +536,42 @@
       throw err;
     });
     var reps = getJSON('/api/reports').then(function (d) { R.reports = (d && d.reports) || {}; R.reportsAt = Date.now(); }, function () {});
+    loadLive();
     return Promise.all([ops, st, reps]).then(function () { R.stations.forEach(applyReport); });
+  }
+
+  // ---------- chargers free right now ----------
+  // Only stations whose operator shares live data with us (OCPI, the server's /api/status):
+  // { id: [free, total, broken, minutes since the operator last updated it] }. Shown, never planned on:
+  // a charger free now may not be free when the car gets there.
+  R.live = {};
+  function loadLive() {
+    return getJSON('/api/status').then(function (d) {
+      R.live = (d && d.stations) || {};
+      // Rows on screen update in place, so a refresh never moves the page or closes what's open.
+      document.querySelectorAll('[data-live]').forEach(function (el) {
+        var st = stationById(el.dataset.live);
+        if (st) el.innerHTML = liveInner(st, false);
+      });
+    }, function () {});
+  }
+  setInterval(function () { if (!document.hidden && Object.keys(R.live).length) loadLive(); }, 2 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Object.keys(R.live).length) loadLive(); });
+  function liveInner(st, popup) {
+    var l = R.live[st.id];
+    if (!l) return '';
+    var free = l[0], total = l[1], broken = l[2], ago = l[3];
+    var text = free > 0 ? '🟢 ว่าง ' + free + ' จาก ' + total + ' หัว'
+      : broken >= total ? '🔴 ใช้ไม่ได้ทุกหัว'
+      : '🟠 ไม่ว่างตอนนี้ (' + total + ' หัว)';
+    var extra = free > 0 && broken > 0 ? ' · ใช้ไม่ได้ ' + broken + ' หัว' : '';
+    var when = ago < 1 ? 'อัปเดตเมื่อสักครู่' : 'อัปเดต ' + ago + ' นาทีที่แล้ว';
+    if (popup) return text + extra + ' · ' + when;
+    return '<span class="row__live' + (free > 0 ? ' is-free' : broken >= total ? ' is-down' : ' is-busy') + '">' + text + extra + ' · ' + when + ' · จากระบบของผู้ให้บริการ</span>';
+  }
+  function liveLine(st, popup) {
+    if (popup) { var t = liveInner(st, true); return t ? '<br><span class="hint">' + t + '</span>' : ''; }
+    return '<span data-live="' + esc(st.id) + '">' + liveInner(st, false) + '</span>';
   }
 
   // Drivers' charging reports (from "บันทึกการชาร์จจริง"): a socket a driver charged on counts as
@@ -1838,7 +1873,7 @@
           '<span class="socbar__a" style="width:' + a + '%"></span><span class="socbar__c" style="left:' + a + '%;width:' + Math.max(0, s.depart - a) + '%"></span></div>' +
         '<span>ถึง <b>' + pct(arrive) + '</b> → ชาร์จถึง <b>' + pct(s.depart) + '</b> · ~' + dur(s.chargeMin + P.PLUG_MIN) + ' (' + Math.round(s.c.kw) + ' kW)' + costText(s.cost) + '</span>' +
         (s.uturn ? '<span class="row__warn">↩️ ต้องกลับรถเพื่อเข้าหรือออกจากสถานีนี้ · ช่วงนี้ไม่มีสถานีฝั่งขาไปที่เหมาะกว่า</span>' : '') +
-        repLines(st) +
+        repLines(st) + liveLine(st) +
         bookLine(st) + slotLines(st, s, res) +
         amenityLine(st, !!(res.opts && res.opts.want && res.opts.want.food)) +
         (st.url ? '<span class="row__addr">' + googleLink(st) + '</span>' : '') + // Google's data shows with its credit
@@ -2342,7 +2377,7 @@
         html: '<span class="pin pin--stop">' + (i + 1) + '</span>', z: 900, layer: stopLayer,
         popup: '<b>' + esc(s.st.name) + '</b>' + userTag(s.st) + '<br>' + esc(s.st.op || '') + '<br>' + esc(plugText(s.st)) +
           '<br><span class="hint">จุดแวะที่ ' + (i + 1) + ' · ชาร์จถึง ' + pct(s.depart) + ' · ~' + dur(s.chargeMin + P.PLUG_MIN) + '</span>' +
-          googleLink(s.st) + popupActions(s.st),
+          liveLine(s.st, true) + googleLink(s.st) + popupActions(s.st),
       });
     });
     if (res.flood) {
@@ -2393,7 +2428,7 @@
       (doubtful(st) ? '<br><span class="hint">ข้อมูลหัวชาร์จยังไม่ยืนยัน</span>' : '') +
       (st.rep && st.rep.prob ? '<br><span class="hint">⚠ ผู้ใช้รายงาน (' + daysAgo(st.rep.prob.at) + '): ' + esc(problemText(st.rep.prob.problem)) + '</span>' : '') +
       (st.rep && st.rep.ok ? '<br><span class="hint">✓ ผู้ใช้ชาร์จได้จริง ' + st.rep.ok + ' ครั้ง</span>' : '') +
-      googleLink(st) +
+      liveLine(st, true) + googleLink(st) +
       popupActions(st, '<button type="button" class="btn btn--primary" data-add="' + esc(st.id) + '">แวะชาร์จที่นี่</button>');
   }
 

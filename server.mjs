@@ -23,6 +23,7 @@ import { overpassQuery, fromOSMPlace, placeIndex, amenitiesOf } from './lib/amen
 import { cleanEmail, cleanCode, cleanTrips, cleanPrefs, mergePrefs, PREF_FIELDS, supabaseAuth, realUse, handoffs } from './lib/account.mjs';
 import { liveCounter } from './lib/live.mjs';
 import { photoStore, cleanPhotoKey, jpegFromDataUrl } from './lib/photos.mjs';
+import * as ocpi from './lib/ocpi.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PORT = Number(process.env.PORT) || 8080;
@@ -264,7 +265,12 @@ function due(src, ttl = STATION_TTL) {
 }
 
 function rebuild() {
-  const stations = merge(sources.curated.list, users.list.map(fromUser), sources.ocm.list, sources.osm.list);
+  // Operators' own feeds (OCPI) come first, and a party set to replace its network drops the rows
+  // other sources have for it (an old list, OpenStreetMap), which may include closed stations.
+  const fromFeeds = ocpiStations();
+  const replaced = new Set([...ocpiState.parties.values()].filter((p) => p.status === 'connected' && p.network && p.replace && p.locations > 0).map((p) => p.network));
+  const keep = (st) => st && !(replaced.has(st.op) && st.src !== 'user');
+  const stations = merge(fromFeeds, sources.curated.list.filter(keep), users.list.map(fromUser), sources.ocm.list.filter(keep), sources.osm.list.filter(keep));
   for (const st of stations) {
     const am = amenitiesOf(st, nearby.index);
     if (am) st.am = am; else delete st.am;
@@ -273,7 +279,9 @@ function rebuild() {
   const info = Object.fromEntries(Object.entries(sources).map(([k, s]) => [k, { count: s.list.length, at: s.at ? new Date(s.at).toISOString() : null, note: s.note }]));
   info.places = { count: nearby.list.length, at: nearby.at ? new Date(nearby.at).toISOString() : null, note: nearby.note || '' };
   info.user = { count: users.list.filter((s) => !s.hidden).length, at: usersAt ? new Date(usersAt).toISOString() : null, note: users.kind };
-  stationsBody = Buffer.from(JSON.stringify({ updated: new Date().toISOString(), sources: info, stations }));
+  if (ocpiState.parties.size) info.ocpi = { count: fromFeeds.length, at: ocpiLastSync ? new Date(ocpiLastSync).toISOString() : null, note: [...ocpiState.parties.values()].filter((p) => p.status === 'connected').map((p) => p.name).join(', ') };
+  // Live status changes by the minute, so it goes out on /api/status, not in this cached list.
+  stationsBody = Buffer.from(JSON.stringify({ updated: new Date().toISOString(), sources: info, stations }, (k, v) => (k === 'live' ? undefined : v)));
 }
 
 // Remote sources: each republishes as soon as it lands, so a slow Overpass doesn't hold up the others.
@@ -286,6 +294,185 @@ function refreshRemote() {
     .then(() => (due(nearby, PLACES_TTL) ? refreshPlaces().then(rebuild) : null)) // around the stations just fetched
     .finally(() => { refreshing = null; });
   return refreshing;
+}
+
+// ---------- operators' own data (OCPI 2.2.1, lib/ocpi.mjs) ----------
+// Connections live in the Supabase table ocpi_parties (tokens included, never sent to the page);
+// stations and live status stay in memory and are pulled again after a restart.
+const OCPI_CFG = {
+  base: String(process.env.OCPI_BASE_URL || 'https://evroute.info').replace(/\/+$/, ''),
+  country: 'TH', partyId: /^[A-Z0-9]{3}$/.test(process.env.OCPI_PARTY_ID || '') ? process.env.OCPI_PARTY_ID : 'EVR',
+  name: 'EVROUTE', website: 'https://evroute.info',
+};
+const OCPI_INCREMENT = 5 * 60 * 1000, OCPI_FULL = 6 * HOUR, OCPI_STALE_MIN = 30;
+const OCPI_FIELDS = ['id', 'name', 'network', 'replace', 'mode', 'versions_url', 'token_ours', 'token_theirs', 'endpoints', 'roles', 'status', 'last_sync', 'full_sync', 'synced_at', 'last_error', 'locations', 'created_at'];
+const ocpiState = {
+  cfg: OCPI_CFG, parties: new Map(), locations: new Map(), tariffs: new Map(), fetchFn: fetch,
+  save: (p) => (stats ? stats.upsert('ocpi_parties', { ...Object.fromEntries(OCPI_FIELDS.map((k) => [k, p[k] ?? null])), updated_at: new Date().toISOString() }) : Promise.resolve()),
+  changed: (p, o) => { if (o && o.full) syncParty(p, true); else ocpiDirty = true; ocpiStatusMemo = null; },
+};
+let ocpiDirty = false, ocpiLastSync = 0, ocpiStatusMemo = null;
+
+function ocpiStations() {
+  const out = [];
+  for (const p of ocpiState.parties.values()) {
+    if (p.status === 'off') continue;
+    const tf = ocpiState.tariffs.get(p.id);
+    for (const loc of (ocpiState.locations.get(p.id) || new Map()).values()) {
+      const st = ocpi.fromOCPI(loc, p, tf);
+      if (st) out.push(st);
+    }
+  }
+  return out;
+}
+
+async function loadOcpi() {
+  if (!stats) return;
+  try {
+    const rows = await stats.select('ocpi_parties', 'select=*&order=created_at.asc&limit=200');
+    for (const r of rows) ocpiState.parties.set(r.id, r);
+    for (const p of ocpiState.parties.values()) if (p.status === 'connected') syncParty(p, true);
+  } catch (err) {
+    report('ocpi', err.message); // no ocpi_parties table yet: run db/schema.sql again
+  }
+}
+
+const ocpiSyncing = new Set();
+async function syncParty(p, full) {
+  if (ocpiSyncing.has(p.id) || p.status !== 'connected') return;
+  if (!p.endpoints || !p.endpoints.locations) { p.last_error = 'ผู้ให้บริการไม่มี endpoint locations ให้ดึงข้อมูล (รอให้เขาส่งข้อมูลมาเอง)'; return; }
+  ocpiSyncing.add(p.id);
+  const started = new Date().toISOString();
+  try {
+    const list = await ocpi.pull(ocpiState.fetchFn, p.endpoints.locations, p.token_theirs, { dateFrom: full ? null : p.synced_at });
+    const locs = full ? new Map() : (ocpiState.locations.get(p.id) || new Map());
+    for (const loc of list) if (loc && loc.id) locs.set(String(loc.id), loc);
+    ocpiState.locations.set(p.id, locs);
+    if (p.endpoints.tariffs && full) {
+      const tf = await ocpi.pull(ocpiState.fetchFn, p.endpoints.tariffs, p.token_theirs).catch((err) => { report('ocpi tariffs', p.id, err.message); return null; });
+      if (tf) ocpiState.tariffs.set(p.id, new Map(tf.filter((t) => t && t.id).map((t) => [String(t.id), t])));
+    }
+    p.synced_at = started;
+    p.last_sync = new Date().toISOString();
+    if (full) p.full_sync = p.last_sync;
+    p.locations = locs.size;
+    p.last_error = null;
+    ocpiLastSync = Date.now();
+    if (full || list.length) { ocpiStatusMemo = null; rebuild(); }
+  } catch (err) {
+    p.last_error = String(err.message).slice(0, 300);
+    report('ocpi sync', p.id, err.message);
+  } finally {
+    ocpiSyncing.delete(p.id);
+    ocpiState.save(p).catch((err) => report('ocpi save', err.message));
+  }
+}
+
+function ocpiTick() {
+  for (const p of ocpiState.parties.values()) {
+    if (p.status !== 'connected') continue;
+    const full = !p.full_sync || Date.now() - Date.parse(p.full_sync) > OCPI_FULL;
+    if (full || !p.last_sync || Date.now() - Date.parse(p.last_sync) > OCPI_INCREMENT) syncParty(p, full);
+  }
+  if (ocpiDirty) { ocpiDirty = false; rebuild(); }
+}
+
+// Chargers free right now, for the page: { stations: { id: [free, total, broken, minutes ago] } }.
+// A station whose operator hasn't updated it for OCPI_STALE_MIN minutes is left out (no data).
+function ocpiStatus() {
+  if (ocpiStatusMemo && Date.now() - ocpiStatusMemo.at < 30 * 1000) return ocpiStatusMemo.body;
+  const out = {};
+  for (const st of ocpiStations()) {
+    if (!st.live || !st.live.at) continue;
+    const ago = Math.max(0, Math.round((Date.now() - st.live.at) / 60000));
+    if (ago > OCPI_STALE_MIN) continue;
+    out[st.id] = [st.live.free, st.live.total, st.live.broken, ago];
+  }
+  ocpiStatusMemo = { at: Date.now(), body: JSON.stringify({ at: new Date().toISOString(), stations: out }) };
+  return ocpiStatusMemo.body;
+}
+
+async function ocpiRequest(req, res, url) {
+  if (!stats) { json(res, 404, ocpi.envelope(undefined, 3001, 'OCPI is not set up on this server')); return; }
+  let body = null;
+  if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH') {
+    try { body = JSON.parse(await readBody(req, 2 * 1024 * 1024) || 'null'); } catch { json(res, 400, ocpi.envelope(undefined, 2001, 'Body is not JSON')); return; }
+  }
+  const echo = {};
+  for (const h of ['x-request-id', 'x-correlation-id']) if (/^[\w.:-]{1,80}$/.test(String(req.headers[h] || ''))) echo[h.replace(/(^|-)x/, '$1X').replace(/-(\w)/g, (m, c) => '-' + c.toUpperCase())] = req.headers[h];
+  try {
+    const r = await ocpi.handle(ocpiState, req.method, url.pathname, req.headers, body);
+    if (!r) { res.writeHead(404).end(); return; }
+    json(res, r.status, r.body, { 'Cache-Control': 'no-store', ...echo });
+  } catch (err) {
+    report('ocpi', err.message);
+    json(res, 500, ocpi.envelope(undefined, 3000, 'Server error'), echo);
+  }
+}
+
+// For the admin page: everything but the tokens we use, and our own token only while an
+// operator still has to register with it.
+function ocpiPublic(p) {
+  const out = Object.fromEntries(OCPI_FIELDS.filter((k) => !['token_ours', 'token_theirs', 'endpoints'].includes(k)).map((k) => [k, p[k] ?? null]));
+  out.endpoints = p.endpoints ? Object.keys(p.endpoints) : [];
+  out.live = ocpiStations().filter((st) => st.id.startsWith('ocpi:' + p.id + ':') && st.live).length;
+  if (p.status === 'waiting' && p.mode === 'they') out.invite = { versions_url: OCPI_CFG.base + '/ocpi/versions', token: p.token_ours };
+  return out;
+}
+
+async function ocpiAdmin(req, res, url) {
+  if (req.method === 'GET') { json(res, 200, { parties: [...ocpiState.parties.values()].map(ocpiPublic), ours: { versions_url: OCPI_CFG.base + '/ocpi/versions', country_code: OCPI_CFG.country, party_id: OCPI_CFG.partyId } }, { 'Cache-Control': 'no-store' }); return; }
+  if (req.method === 'DELETE') {
+    const p = ocpiState.parties.get(url.searchParams.get('id') || '');
+    if (!p) { json(res, 404, { error: 'ไม่พบ' }); return; }
+    await stats.remove('ocpi_parties', 'id=eq.' + encodeURIComponent(p.id));
+    ocpiState.parties.delete(p.id); ocpiState.locations.delete(p.id); ocpiState.tariffs.delete(p.id);
+    rebuild();
+    json(res, 200, { ok: true });
+    return;
+  }
+  if (req.method !== 'POST') { res.writeHead(405).end(); return; }
+  const b = (await bodyJSON(req)) || {};
+  const id = String(b.id || '').toLowerCase();
+  const network = typeof b.network === 'string' ? b.network.trim().slice(0, 40) : '';
+  const name = typeof b.name === 'string' ? b.name.trim().slice(0, 80) : '';
+  if (b.action === 'invite' || b.action === 'connect') {
+    if (!/^[a-z0-9][a-z0-9-]{1,19}$/.test(id)) { json(res, 400, { error: 'รหัสใช้ a-z 0-9 และ - ยาว 2–20 ตัว เช่น pea-volta' }); return; }
+    if (ocpiState.parties.has(id)) { json(res, 400, { error: 'มีรหัสนี้แล้ว' }); return; }
+    if (!name) { json(res, 400, { error: 'ใส่ชื่อผู้ให้บริการ' }); return; }
+    const p = { id, name, network, replace: b.replace === true, mode: b.action === 'invite' ? 'they' : 'we', status: 'waiting', created_at: new Date().toISOString(), locations: 0 };
+    if (b.action === 'invite') {
+      p.token_ours = ocpi.newToken();
+    } else {
+      const versionsUrl = String(b.versions_url || '').trim(), tokenA = String(b.token || '').trim();
+      if (!/^https:\/\/\S+$/.test(versionsUrl) || !tokenA) { json(res, 400, { error: 'ใส่ versions URL (https://…) และ token ที่ผู้ให้บริการให้มา' }); return; }
+      try {
+        const r = await ocpi.register(ocpiState.fetchFn, OCPI_CFG, { versionsUrl, tokenA });
+        Object.assign(p, { token_ours: r.tokenOurs, token_theirs: r.tokenTheirs, versions_url: r.versionsUrl, endpoints: r.endpoints, roles: r.roles, status: 'connected' });
+      } catch (err) {
+        json(res, 400, { error: 'เชื่อมต่อไม่สำเร็จ: ' + String(err.message).slice(0, 300) });
+        return;
+      }
+    }
+    ocpiState.parties.set(id, p);
+    try { await ocpiState.save(p); } catch (err) { ocpiState.parties.delete(id); json(res, 502, { error: 'บันทึกไม่ได้ (ต้องรัน db/schema.sql ใหม่เพื่อสร้างตาราง ocpi_parties): ' + err.message }); return; }
+    if (p.status === 'connected') syncParty(p, true);
+    json(res, 200, { ok: true, party: ocpiPublic(p) });
+    return;
+  }
+  const p = ocpiState.parties.get(id);
+  if (!p) { json(res, 404, { error: 'ไม่พบ' }); return; }
+  if (b.action === 'sync') { await syncParty(p, true); json(res, 200, { ok: true, party: ocpiPublic(p) }); return; }
+  if (b.action === 'update') {
+    if (name) p.name = name;
+    p.network = network; p.replace = b.replace === true;
+    if (b.status === 'off' || (b.status === 'connected' && p.token_theirs)) p.status = b.status;
+    await ocpiState.save(p);
+    rebuild();
+    json(res, 200, { ok: true, party: ocpiPublic(p) });
+    return;
+  }
+  json(res, 400, { error: 'bad action' });
 }
 
 // ---------- user-added stations ----------
@@ -593,6 +780,7 @@ async function admin(req, res, url) {
       json(res, 200, { ok: true, places: placeRows });
       return;
     }
+    if (url.pathname === '/api/admin/ocpi') { await ocpiAdmin(req, res, url); adminCache = null; return; }
     if (url.pathname === '/api/admin/sweep' && req.method === 'POST') {
       if (!places) { json(res, 400, { error: 'ยังไม่ได้เปิด Google Places' }); return; }
       if (!sweeping) lastSweep = (await stats.select('sweeps', 'select=*&order=started_at.desc&limit=1'))[0] || null;
@@ -939,6 +1127,10 @@ createServer(async (req, res) => {
     await admin(req, res, url);
     return;
   }
+  if (url.pathname.startsWith('/ocpi/')) {
+    await ocpiRequest(req, res, url);
+    return;
+  }
   // An open page saying it's still open (lib/live.mjs): nothing is stored.
   if (url.pathname === '/api/ping' && req.method === 'POST') {
     if (!allowPing(clientIp(req))) { res.writeHead(429).end(); return; }
@@ -963,6 +1155,11 @@ createServer(async (req, res) => {
     refreshRemote(); // stale-while-revalidate
     if (Date.now() - usersAt > USERS_TTL) reloadUsers();
     json(res, 200, stationsBody, { 'Cache-Control': 'public, max-age=300' });
+    return;
+  }
+  // Chargers free right now at stations whose operator shares live data (OCPI).
+  if (url.pathname === '/api/status') {
+    json(res, 200, ocpiStatus(), { 'Cache-Control': 'public, max-age=60' });
     return;
   }
   // The places behind the stations' amenities, to save as data/places-th.json (OpenStreetMap, ODbL).
@@ -1061,6 +1258,8 @@ checkPhotos();
 checkRouting();
 setInterval(checkRouting, 5 * 60 * 1000).unref();
 const settingsLoaded = loadSettings();
+loadOcpi();
+setInterval(ocpiTick, 60 * 1000).unref();
 if (places && stats) {
   loadSwept();
   setTimeout(checkSweep, 60 * 1000); // after start-up settles
